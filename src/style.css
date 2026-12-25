@@ -577,3 +577,159 @@ html:not(.nt-ready) body { visibility: hidden; }
 .nt-about m3e-button svg { width: 18px; height: 18px; fill: currentColor; }
 .nt-credit { margin: 0; font-size: 14px; color: var(--md-sys-color-on-surface-variant); }
 .nt-credit a { color: var(--md-sys-color-primary); }
+
+/* Bottom-right Focus Timer & Quick Notes dock */
+.nt-widget-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nt-widget-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: 500 14px/20px var(--nt-font), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-radius 400ms var(--nt-spring), background-color 200ms linear, scale 300ms var(--nt-spring);
+}
+.nt-widget-pill:hover { border-radius: 24px; background: var(--md-sys-color-surface-container-highest); }
+.nt-widget-pill:active { scale: 0.95; }
+.nt-widget-pill[aria-expanded="true"],
+.nt-widget-pill.nt-widget-active {
+  border-radius: 24px;
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.nt-widget-pill svg { width: 20px; height: 20px; fill: currentColor; }
+.nt-notes-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary);
+}
+
+.nt-popover {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 8;
+  width: min(320px, calc(100vw - 32px));
+  padding: 18px 20px 20px;
+  border-radius: 28px;
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  display: grid;
+  gap: 14px;
+}
+.nt-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nt-popover-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.nt-notes-count {
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+.nt-timer-readout {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--md-sys-color-primary);
+}
+.nt-timer-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+}
+.nt-timer-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--md-sys-color-primary);
+  transition: width 240ms linear;
+}
+.nt-timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.nt-preset-chip {
+  flex: 1 1 auto;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 12px/16px var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-radius 300ms var(--nt-spring), background-color 150ms linear;
+}
+.nt-preset-chip[aria-pressed="true"] {
+  border-radius: 16px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+.nt-notes-textarea {
+  width: 100%;
+  min-height: 132px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: 400 14px/20px var(--nt-font), system-ui, sans-serif;
+  outline: none;
+}
+.nt-notes-textarea:focus { outline: 2px solid var(--md-sys-color-primary); }
+.nt-popover-actions {
+  display: flex;
+  gap: 8px;
+}
+.nt-action-btn {
+  flex: 1;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: 600 14px/20px var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition: scale 200ms var(--nt-spring), background-color 150ms linear;
+}
+.nt-action-btn:active { scale: 0.96; }
+.nt-action-primary {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+@media (max-width: 600px) {
+  .nt-widget-dock { right: 16px; bottom: 16px; gap: 8px; }
+  .nt-widget-pill { height: 48px; padding: 0 14px; }
+  .nt-widget-pill span:not(.nt-notes-dot) { display: none; }
+  .nt-popover { right: 16px; bottom: 76px; }
+}

@@ -72,6 +72,43 @@
         <span>Make it yours</span>
       </button>
 
+      <div class="nt-widget-dock" id="nt-widget-dock">
+        <button class="nt-widget-pill" id="nt-notes-pill" type="button" aria-label="Quick notes" aria-controls="nt-notes-popover" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9l7-7V5a2 2 0 0 0-2-2H5Zm0 2h14v8h-5a1 1 0 0 0-1 1v5H5V5Zm2 3v2h10V8H7Zm0 4v2h7v-2H7Z"/></svg>
+          <span>Notes</span>
+          <span class="nt-notes-dot" id="nt-notes-dot" hidden aria-hidden="true"></span>
+        </button>
+        <button class="nt-widget-pill" id="nt-timer-pill" type="button" aria-label="Focus timer" aria-controls="nt-timer-popover" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2H9V2Zm3 4a8 8 0 1 0 8 8 8 8 0 0 0-8-8Zm0 14a6 6 0 1 1 6-6 6 6 0 0 1-6 6Zm1-10h-2v5l4.2 2.5 1-1.7-3.2-1.9V10Z"/></svg>
+          <span id="nt-timer-pill-text">Focus</span>
+        </button>
+      </div>
+
+      <section class="nt-popover" id="nt-timer-popover" role="dialog" aria-label="Focus timer" hidden>
+        <div class="nt-popover-head">
+          <h3>Focus timer</h3>
+        </div>
+        <div class="nt-timer-readout" id="nt-timer-display">25:00</div>
+        <div class="nt-timer-progress"><div class="nt-timer-progress-fill" id="nt-timer-progress-fill"></div></div>
+        <div class="nt-timer-presets" id="nt-timer-presets"></div>
+        <div class="nt-popover-actions">
+          <button type="button" class="nt-action-btn nt-action-primary" id="nt-timer-start">Start</button>
+          <button type="button" class="nt-action-btn" id="nt-timer-reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="nt-popover" id="nt-notes-popover" role="dialog" aria-label="Quick notes" hidden>
+        <div class="nt-popover-head">
+          <h3>Quick notes</h3>
+          <span class="nt-notes-count" id="nt-notes-count">Empty</span>
+        </div>
+        <textarea class="nt-notes-textarea" id="nt-notes-textarea" rows="6" placeholder="Jot something down… saved locally in this browser."></textarea>
+        <div class="nt-popover-actions">
+          <button type="button" class="nt-action-btn nt-action-primary" id="nt-notes-copy">Copy</button>
+          <button type="button" class="nt-action-btn" id="nt-notes-clear">Clear</button>
+        </div>
+      </section>
+
       <div class="nt-scrim" id="nt-scrim" hidden></div>
       <aside class="nt-sheet" id="nt-sheet" role="dialog" aria-modal="true" aria-labelledby="nt-sheet-title" inert>
         <header class="nt-sheet-header">
@@ -95,6 +132,8 @@
               <label><span>Date</span><m3e-switch data-key="showDate" icons="selected"></m3e-switch></label>
               <label><span>Greeting</span><m3e-switch data-key="showGreeting" icons="selected"></m3e-switch></label>
               <label><span>Shortcuts</span><m3e-switch data-key="showShortcuts" icons="selected"></m3e-switch></label>
+              <label><span>Focus timer</span><m3e-switch data-key="showTimer" icons="selected"></m3e-switch></label>
+              <label><span>Quick notes</span><m3e-switch data-key="showNotes" icons="selected"></m3e-switch></label>
             </div>
           </section>
 

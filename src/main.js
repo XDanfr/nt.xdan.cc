@@ -7,6 +7,7 @@ import "@m3e/web/switch";
 import "./style.css";
 import "@m3e/web/segmented-button";
 import { createSeasonalSnow } from "./snow.js";
+import { mountWidgets } from "./widgets.js";
 import {
   Hct, MaterialDynamicColors, SchemeExpressive, SchemeTonalSpot, SchemeVibrant, argbFromHex, hexFromArgb,
 } from "@material/material-color-utilities";
@@ -43,6 +44,8 @@ const DEFAULTS = {
   showDate: true,
   showGreeting: true,
   showShortcuts: true,
+  showTimer: true,
+  showNotes: true,
   motion: true,
   seasonalTouches: true,
   suggestions: false,
@@ -153,6 +156,7 @@ function mount(scope) {
   let editMode = false;
   const playful = () => settings.motion && !reduceMotion;
   const snow = createSeasonalSnow(theme, { isCalm: () => !settings.motion });
+  const widgets = mountWidgets(scope, { onSurfaceChange: () => snow.refreshSurfaces() });
 
   const save = () => {
     writeStorage(STORAGE_KEY, JSON.stringify(settings));
@@ -699,6 +703,7 @@ function mount(scope) {
     if (document.activeElement !== $("nt-name")) $("nt-name").value = settings.name;
 
     renderShortcuts();
+    widgets.setVisibility({ showTimer: settings.showTimer, showNotes: settings.showNotes });
     snow.setEnabled(settings.seasonalTouches);
     snow.refreshPalette();
     snow.refreshSurfaces();

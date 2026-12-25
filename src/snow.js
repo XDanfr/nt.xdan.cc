@@ -13,6 +13,8 @@ const MAIN_SURFACE_SELECTOR = [
   ".nt-chip",
   ".nt-shortcut-item .nt-tile",
   ".nt-settings-button",
+  ".nt-widget-pill",
+  ".nt-popover",
 ].join(", ");
 
 const SHEET_SURFACE_SELECTOR = [
@@ -104,7 +106,8 @@ function surfaceSpecFor(el) {
   const cls = el.classList;
   if (cls.contains("nt-search-box")) return { inset: 26, maxDepth: 4.8, catchChance: 0.56 };
   if (cls.contains("nt-clock-shape")) return { inset: 22, maxDepth: 4.5, catchChance: 0.54 };
-  if (cls.contains("nt-settings-button")) return { inset: 16, maxDepth: 4.4, catchChance: 0.56 };
+  if (cls.contains("nt-settings-button") || cls.contains("nt-widget-pill")) return { inset: 14, maxDepth: 4.2, catchChance: 0.56 };
+  if (cls.contains("nt-popover")) return { inset: 22, maxDepth: 4.5, catchChance: 0.52 };
   if (cls.contains("nt-tile")) return { inset: 10, maxDepth: 3.6, catchChance: 0.48 };
   if (cls.contains("nt-sheet")) return { inset: 26, maxDepth: 4.6, catchChance: 0.46 };
   if (cls.contains("nt-group")) return { inset: 18, maxDepth: 4.0, catchChance: 0.44 };
