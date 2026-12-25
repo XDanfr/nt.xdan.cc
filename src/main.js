@@ -6,6 +6,7 @@ import "@m3e/web/dialog";
 import "@m3e/web/switch";
 import "./style.css";
 import "@m3e/web/segmented-button";
+import { createSeasonalSnow } from "./snow.js";
 import {
   Hct, MaterialDynamicColors, SchemeExpressive, SchemeTonalSpot, SchemeVibrant, argbFromHex, hexFromArgb,
 } from "@material/material-color-utilities";
@@ -43,6 +44,7 @@ const DEFAULTS = {
   showGreeting: true,
   showShortcuts: true,
   motion: true,
+  seasonalTouches: true,
   suggestions: false,
   voice: false,
   wallpaper: "none",
@@ -150,6 +152,7 @@ function mount(scope) {
   let editing = -1;
   let editMode = false;
   const playful = () => settings.motion && !reduceMotion;
+  const snow = createSeasonalSnow(theme, { isCalm: () => !settings.motion });
 
   const save = () => {
     writeStorage(STORAGE_KEY, JSON.stringify(settings));
@@ -696,6 +699,9 @@ function mount(scope) {
     if (document.activeElement !== $("nt-name")) $("nt-name").value = settings.name;
 
     renderShortcuts();
+    snow.setEnabled(settings.seasonalTouches);
+    snow.refreshPalette();
+    snow.refreshSurfaces();
     tickOnce();
   }
   function tickOnce() {
@@ -711,6 +717,7 @@ function mount(scope) {
     const isDark = settings.scheme === "dark" || (settings.scheme === "auto" && darkQuery.matches);
     // Wait for m3e-theme to write its own (tonal-spot) roles, then override them on the element.
     for (const [token, hex] of Object.entries(paletteFor(settings.color, settings.variant, isDark))) theme.style.setProperty(token, hex);
+    snow.refreshPalette();
   }
   scope.listen(darkQuery, "change", applyPalette);
 
