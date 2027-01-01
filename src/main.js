@@ -78,6 +78,7 @@ function mount(scope) {
     $,
     getSettings,
     update,
+    reduceMotion: reduceMotionQuery.matches,
     scope,
   });
 
@@ -88,11 +89,22 @@ function mount(scope) {
     onCommand: (cmdId) => {
       if (cmdId === "focus") {
         if (!settings.showFocusWidget) update({ showFocusWidget: true });
+        widgetsCtrl.openWidget("focus");
         widgetsCtrl.togglePomodoro();
       } else if (cmdId === "notes") {
-        update({ showNotesWidget: !settings.showNotesWidget });
+        if (!settings.showNotesWidget) {
+          update({ showNotesWidget: true });
+          widgetsCtrl.openWidget("notes", { focusInput: true });
+        } else {
+          widgetsCtrl.toggleWidget("notes");
+        }
       } else if (cmdId === "tasks") {
-        update({ showTasks: !settings.showTasks });
+        if (!settings.showTasks) {
+          update({ showTasks: true });
+          widgetsCtrl.openWidget("tasks", { focusInput: true });
+        } else {
+          widgetsCtrl.toggleWidget("tasks");
+        }
       } else if (cmdId === "settings") {
         settingsCtrl.openSheet();
       } else if (cmdId === "add-shortcut") {
@@ -112,6 +124,7 @@ function mount(scope) {
     setSettings,
     update,
     applyAll: () => apply(),
+    onOpen: () => widgetsCtrl.closeWidget({ instant: true }),
     onWeatherChange: (force = false) => clockCtrl.refreshWeather(force),
     hasSpeechSupport: searchCtrl.hasSpeechSupport,
     reduceMotion: reduceMotionQuery.matches,

@@ -1,10 +1,114 @@
-/* Expressive Widget Dock: Focus / Pomodoro Mini-Timer & Scratchpad Note Card */
+/* Bottom-Right Corner M3E Dock & Floating Widget Popovers */
 
-.nt-widgets {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
-  gap: 14px;
-  width: 100%;
+.nt-corner-dock {
+  position: fixed;
+  z-index: 6;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.nt-corner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font: 600 13px/1 var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default),
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast),
+    box-shadow var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-has-wallpaper .nt-corner-btn {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.nt-corner-btn:hover {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.nt-corner-btn:active {
+  scale: 0.94;
+}
+
+.nt-corner-btn svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  transition: transform var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-corner-btn:hover svg {
+  transform: scale(1.08);
+}
+
+.nt-corner-btn[aria-expanded="true"] {
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+}
+
+.nt-corner-btn.nt-corner-running {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.nt-corner-btn.nt-corner-running:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 86%, var(--md-sys-color-primary));
+}
+
+.nt-corner-btn.nt-corner-complete .nt-corner-pill {
+  background: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+
+.nt-corner-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nt-corner-btn[aria-expanded="true"] .nt-corner-pill,
+.nt-corner-btn.nt-corner-running .nt-corner-pill {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+/* Floating Popover Layer anchored directly above the bottom-right corner dock */
+.nt-widget-popovers {
+  position: fixed;
+  z-index: 8;
+  right: 24px;
+  bottom: 92px;
+  width: min(372px, calc(100vw - 32px));
+  pointer-events: none;
 }
 
 /* Optical nested radii: outer 28px, padding 16px -> inner controls 12px (or full pills) */
@@ -15,20 +119,35 @@
   border-radius: var(--md-sys-shape-corner-extra-large);
   background: var(--md-sys-color-surface-container-high);
   color: var(--md-sys-color-on-surface);
+  box-shadow:
+    0 18px 44px -14px rgb(0 0 0 / 0.42),
+    inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+  pointer-events: auto;
+  transform-origin: var(--nt-origin-x, 85%) 100%;
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
   transition:
+    opacity var(--nt-dur-effects-default) var(--nt-effects-default),
+    transform var(--nt-dur-spatial-default) var(--nt-spring-default),
     background-color var(--nt-dur-effects-default) var(--nt-effects-default),
-    box-shadow var(--nt-dur-effects-default) var(--nt-effects-default),
-    transform var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+    box-shadow var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-widget-card.nt-popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .nt-has-wallpaper .nt-widget-card {
-  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent);
-  backdrop-filter: blur(18px);
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 86%, transparent);
+  backdrop-filter: blur(22px);
 }
 
 .nt-pomo-card.nt-pomo-running {
-  background: color-mix(in srgb, var(--md-sys-color-primary-container) 28%, var(--md-sys-color-surface-container-high));
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 50%, transparent);
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 26%, var(--md-sys-color-surface-container-high));
+  box-shadow:
+    0 18px 44px -14px rgb(0 0 0 / 0.42),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 50%, transparent);
 }
 
 .nt-widget-header {
@@ -36,6 +155,47 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+
+.nt-widget-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nt-widget-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-widget-close svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.nt-widget-close:hover {
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.nt-widget-close:active {
+  scale: 0.9;
 }
 
 .nt-widget-title-wrap {
@@ -427,4 +587,22 @@
 .nt-task-remove:hover {
   background: var(--md-sys-color-error-container);
   color: var(--md-sys-color-on-error-container);
+}
+
+@media (max-width: 600px) {
+  .nt-corner-dock {
+    right: 16px;
+    bottom: 16px;
+    gap: 8px;
+  }
+  .nt-corner-btn {
+    min-width: 48px;
+    height: 48px;
+    padding: 0 12px;
+  }
+  .nt-widget-popovers {
+    right: 16px;
+    bottom: 76px;
+    width: calc(100vw - 32px);
+  }
 }

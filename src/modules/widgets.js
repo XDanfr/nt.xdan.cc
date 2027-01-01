@@ -74,11 +74,118 @@ function playGentleChime() {
   }
 }
 
-export function createWidgetsController({ $, getSettings, update, scope }) {
-  const dock = $("nt-widgets");
+export function createWidgetsController({ $, getSettings, update, reduceMotion = false, scope }) {
+  const popoverLayer = $("nt-widgets");
+  const cornerDock = $("nt-corner-dock");
   const focusCard = $("nt-widget-focus");
   const notesCard = $("nt-widget-notes");
   const tasksCard = $("nt-widget-tasks");
+
+  // Bottom-right corner trigger buttons & live status pills
+  const triggerFocus = $("nt-trigger-focus");
+  const triggerFocusPill = $("nt-trigger-focus-pill");
+  const triggerNotes = $("nt-trigger-notes");
+  const triggerNotesPill = $("nt-trigger-notes-pill");
+  const triggerTasks = $("nt-trigger-tasks");
+  const triggerTasksPill = $("nt-trigger-tasks-pill");
+
+  const widgetMap = {
+    focus: { card: focusCard, trigger: triggerFocus, settingKey: "showFocusWidget" },
+    notes: { card: notesCard, trigger: triggerNotes, settingKey: "showNotesWidget" },
+    tasks: { card: tasksCard, trigger: triggerTasks, settingKey: "showTasks" },
+  };
+
+  let activeWidget = null;
+  let closeTimer = 0;
+
+  function updateOriginFromTrigger(card, trigger) {
+    if (!card || !trigger || !popoverLayer) return;
+    const triggerRect = trigger.getBoundingClientRect();
+    const layerRect = popoverLayer.getBoundingClientRect();
+    if (!layerRect.width || !triggerRect.width) return;
+    const center = triggerRect.left + triggerRect.width / 2 - layerRect.left;
+    const pct = Math.max(12, Math.min(94, (center / layerRect.width) * 100));
+    card.style.setProperty("--nt-origin-x", `${pct.toFixed(1)}%`);
+  }
+
+  function closeWidget({ restoreFocus = false, instant = false } = {}) {
+    if (!activeWidget) return;
+    const closingId = activeWidget;
+    const entry = widgetMap[closingId];
+    activeWidget = null;
+    clearTimeout(closeTimer);
+
+    if (entry?.trigger) {
+      entry.trigger.setAttribute("aria-expanded", "false");
+    }
+    if (entry?.card) {
+      entry.card.classList.remove("nt-popover-open");
+      if (instant || reduceMotion) {
+        entry.card.hidden = true;
+      } else {
+        closeTimer = setTimeout(() => {
+          if (activeWidget !== closingId) entry.card.hidden = true;
+        }, 220);
+      }
+    }
+    if (restoreFocus && entry?.trigger && !entry.trigger.hidden) {
+      entry.trigger.focus({ preventScroll: true });
+    }
+  }
+
+  function openWidget(id, { focusInput = false } = {}) {
+    const entry = widgetMap[id];
+    if (!entry?.card || !entry.trigger) return;
+    const settings = getSettings();
+    if (!settings[entry.settingKey]) return;
+
+    if (activeWidget && activeWidget !== id) {
+      closeWidget({ instant: true });
+    }
+
+    clearTimeout(closeTimer);
+    activeWidget = id;
+    entry.card.hidden = false;
+    updateOriginFromTrigger(entry.card, entry.trigger);
+    entry.trigger.setAttribute("aria-expanded", "true");
+    void entry.card.offsetWidth;
+    requestAnimationFrame(() => {
+      if (activeWidget === id) entry.card.classList.add("nt-popover-open");
+    });
+
+    if (focusInput) {
+      if (id === "notes") notesInput?.focus({ preventScroll: true });
+      else if (id === "tasks") tasksInput?.focus({ preventScroll: true });
+    }
+  }
+
+  function toggleWidget(id) {
+    if (activeWidget === id) closeWidget({ restoreFocus: false });
+    else openWidget(id, { focusInput: id === "notes" || id === "tasks" });
+  }
+
+  for (const [id, entry] of Object.entries(widgetMap)) {
+    scope.listen(entry.trigger, "click", () => toggleWidget(id));
+  }
+
+  for (const closeBtn of popoverLayer?.querySelectorAll("[data-widget-close]") ?? []) {
+    scope.listen(closeBtn, "click", () => closeWidget({ restoreFocus: true }));
+  }
+
+  scope.listen(document, "keydown", (event) => {
+    if (event.key === "Escape" && activeWidget) {
+      event.preventDefault();
+      closeWidget({ restoreFocus: true });
+    }
+  });
+
+  scope.listen(document, "pointerdown", (event) => {
+    if (!activeWidget) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (popoverLayer?.contains(target) || cornerDock?.contains(target)) return;
+    closeWidget({ restoreFocus: false });
+  });
 
   // Pomodoro DOM
   const modeGroup = $("nt-pomo-modes");
@@ -172,6 +279,17 @@ export function createWidgetsController({ $, getSettings, update, scope }) {
     }
 
     focusCard.classList.toggle("nt-pomo-running", pomo.running);
+
+    // Sync bottom-right Focus trigger pill & active running styling
+    if (triggerFocus && triggerFocusPill) {
+      const showPill = pomo.running || remaining < total;
+      triggerFocus.classList.toggle("nt-corner-running", pomo.running);
+      triggerFocusPill.hidden = !showPill;
+      triggerFocusPill.textContent = formatCountdown(remaining);
+      triggerFocus.title = pomo.running
+        ? `Focus timer · ${formatCountdown(remaining)} remaining`
+        : "Focus timer";
+    }
   }
 
   function schedulePomodoroTick() {
@@ -241,6 +359,10 @@ export function createWidgetsController({ $, getSettings, update, scope }) {
     const trimmed = text.trim();
     const words = trimmed ? trimmed.split(/\s+/).length : 0;
     notesCount.textContent = words === 1 ? "1 word" : `${words} words`;
+    if (triggerNotesPill) {
+      triggerNotesPill.hidden = words === 0;
+      triggerNotesPill.textContent = `${words}w`;
+    }
   }
 
   scope.listen(notesInput, "input", () => {
@@ -283,6 +405,12 @@ export function createWidgetsController({ $, getSettings, update, scope }) {
     tasksProgress.setAttribute("aria-valuenow", String(stats.percent));
     tasksProgressFill.style.width = `${stats.percent}%`;
     tasksClearBtn.hidden = stats.completed === 0;
+
+    if (triggerTasks && triggerTasksPill) {
+      triggerTasksPill.hidden = stats.total === 0;
+      triggerTasksPill.textContent = `${stats.completed}/${stats.total}`;
+      triggerTasks.classList.toggle("nt-corner-complete", stats.total > 0 && stats.completed === stats.total);
+    }
 
     if (tasks.length === 0) {
       const empty = document.createElement("li");
@@ -369,15 +497,21 @@ export function createWidgetsController({ $, getSettings, update, scope }) {
   scope.cleanup(() => {
     stopTimerLoop();
     clearTimeout(notesDebounce);
+    clearTimeout(closeTimer);
   });
 
   return {
     apply() {
       const settings = getSettings();
-      focusCard.hidden = !settings.showFocusWidget;
-      notesCard.hidden = !settings.showNotesWidget;
-      if (tasksCard) tasksCard.hidden = !settings.showTasks;
-      dock.hidden = !settings.showFocusWidget && !settings.showNotesWidget && !settings.showTasks;
+      if (triggerFocus) triggerFocus.hidden = !settings.showFocusWidget;
+      if (triggerNotes) triggerNotes.hidden = !settings.showNotesWidget;
+      if (triggerTasks) triggerTasks.hidden = !settings.showTasks;
+
+      // Close open popover if its widget was disabled in Settings
+      if (activeWidget && !settings[widgetMap[activeWidget].settingKey]) {
+        closeWidget({ instant: true });
+      }
+
       renderPomodoro();
       schedulePomodoroTick();
       if (document.activeElement !== notesInput) {
@@ -386,6 +520,9 @@ export function createWidgetsController({ $, getSettings, update, scope }) {
       updateNotesMeta(settings.scratchpad ?? "");
       renderTasks();
     },
+    openWidget,
+    closeWidget,
+    toggleWidget,
     togglePomodoro,
   };
 }

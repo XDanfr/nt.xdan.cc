@@ -22,6 +22,7 @@ export function createSettingsController({
   setSettings,
   update,
   applyAll,
+  onOpen,
   onWeatherChange,
   hasSpeechSupport,
   reduceMotion,
@@ -69,6 +70,7 @@ export function createSettingsController({
   }
 
   function openSheet() {
+    onOpen?.();
     Object.keys(FONTS).forEach(loadFont);
     sheet.style.transition = "none";
     clipToOpener();

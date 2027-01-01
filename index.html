@@ -83,95 +83,152 @@
           <div class="nt-shortcuts" id="nt-shortcuts"></div>
           <p class="nt-edit-hint" id="nt-edit-hint" hidden>Drag to rearrange, use arrows, or hold Alt+1–9 to quick-launch.</p>
         </section>
-
-        <section class="nt-widgets" id="nt-widgets" aria-label="Widgets">
-          <article class="nt-widget-card nt-pomo-card" id="nt-widget-focus" aria-label="Focus timer">
-            <div class="nt-widget-header">
-              <div class="nt-widget-title-wrap">
-                <m3e-shape class="nt-widget-dot" name="soft-burst" aria-hidden="true"></m3e-shape>
-                <span class="nt-widget-title" id="nt-pomo-status">Focus</span>
-              </div>
-              <span class="nt-widget-pill" id="nt-pomo-sessions">0 done</span>
-            </div>
-            <div class="nt-pomo-body">
-              <div class="nt-pomo-ring-wrap">
-                <svg class="nt-pomo-ring" viewBox="0 0 64 64" aria-hidden="true">
-                  <circle class="nt-pomo-ring-track" cx="32" cy="32" r="26"/>
-                  <circle class="nt-pomo-ring-fill" id="nt-pomo-ring-progress" cx="32" cy="32" r="26"/>
-                </svg>
-                <span class="nt-pomo-time" id="nt-pomo-time">25:00</span>
-              </div>
-              <div class="nt-pomo-controls">
-                <div class="nt-connected-group nt-connected-compact" id="nt-pomo-modes" role="radiogroup" aria-label="Timer mode">
-                  <button type="button" role="radio" data-mode="focus" aria-checked="true" class="nt-seg-active">Focus</button>
-                  <button type="button" role="radio" data-mode="short" aria-checked="false">Short</button>
-                  <button type="button" role="radio" data-mode="long" aria-checked="false">Long</button>
-                </div>
-                <div class="nt-pomo-actions">
-                  <button type="button" class="nt-pomo-primary" id="nt-pomo-toggle" data-running="false">
-                    <span>Start</span>
-                  </button>
-                  <button type="button" class="nt-pomo-secondary" id="nt-pomo-reset" aria-label="Reset timer">Reset</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="nt-widget-card nt-notes-card" id="nt-widget-notes" aria-label="Scratchpad" hidden>
-            <div class="nt-widget-header">
-              <div class="nt-widget-title-wrap">
-                <m3e-shape class="nt-widget-dot nt-widget-dot-tertiary" name="4-leaf-clover" aria-hidden="true"></m3e-shape>
-                <label class="nt-widget-title" for="nt-notes-input">Scratchpad</label>
-              </div>
-              <div class="nt-notes-actions">
-                <span class="nt-widget-pill" id="nt-notes-count">0 words</span>
-                <button type="button" class="nt-mini-btn" id="nt-notes-copy">Copy</button>
-                <button type="button" class="nt-mini-btn" id="nt-notes-clear">Clear</button>
-              </div>
-            </div>
-            <textarea
-              id="nt-notes-input"
-              class="nt-notes-textarea"
-              placeholder="Jot down quick thoughts, tasks, or snippets…"
-              maxlength="4000"
-              rows="3"
-            ></textarea>
-          </article>
-
-          <article class="nt-widget-card nt-tasks-card" id="nt-widget-tasks" aria-label="Daily tasks" hidden>
-            <div class="nt-widget-header">
-              <div class="nt-widget-title-wrap">
-                <m3e-shape class="nt-widget-dot nt-widget-dot-secondary" name="7-sided-cookie" aria-hidden="true"></m3e-shape>
-                <label class="nt-widget-title" for="nt-tasks-input">Daily tasks</label>
-              </div>
-              <div class="nt-notes-actions">
-                <span class="nt-widget-pill" id="nt-tasks-count">0/0 done</span>
-                <button type="button" class="nt-mini-btn" id="nt-tasks-clear" hidden>Clear done</button>
-              </div>
-            </div>
-            <div class="nt-tasks-progress" id="nt-tasks-progress" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="nt-tasks-progress-fill" id="nt-tasks-progress-fill"></div>
-            </div>
-            <div class="nt-tasks-input-row">
-              <input
-                id="nt-tasks-input"
-                class="nt-tasks-input"
-                type="text"
-                maxlength="120"
-                placeholder="Add a daily goal…"
-                aria-label="New daily task"
-              >
-              <button type="button" class="nt-tasks-add-btn" id="nt-tasks-add" aria-label="Add task">+</button>
-            </div>
-            <ul class="nt-tasks-list" id="nt-tasks-list"></ul>
-          </article>
-        </section>
       </main>
 
-      <button class="nt-settings-button" id="nt-open-settings" type="button" aria-label="Make it yours" aria-controls="nt-sheet" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Zm7.43-2.53.04-.97-.04-.97 2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64L4.57 11l-.04.97.04.97-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65a7.7 7.7 0 0 0 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65Z"/></svg>
-        <span>Make it yours</span>
-      </button>
+      <div class="nt-widget-popovers" id="nt-widgets" aria-label="Widgets">
+        <article class="nt-widget-card nt-pomo-card" id="nt-widget-focus" role="dialog" aria-label="Focus timer" hidden>
+          <div class="nt-widget-header">
+            <div class="nt-widget-title-wrap">
+              <m3e-shape class="nt-widget-dot" name="soft-burst" aria-hidden="true"></m3e-shape>
+              <span class="nt-widget-title" id="nt-pomo-status">Focus</span>
+            </div>
+            <div class="nt-widget-header-actions">
+              <span class="nt-widget-pill" id="nt-pomo-sessions">0 done</span>
+              <button type="button" class="nt-widget-close" data-widget-close aria-label="Close focus timer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="nt-pomo-body">
+            <div class="nt-pomo-ring-wrap">
+              <svg class="nt-pomo-ring" viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="nt-pomo-ring-track" cx="32" cy="32" r="26"/>
+                <circle class="nt-pomo-ring-fill" id="nt-pomo-ring-progress" cx="32" cy="32" r="26"/>
+              </svg>
+              <span class="nt-pomo-time" id="nt-pomo-time">25:00</span>
+            </div>
+            <div class="nt-pomo-controls">
+              <div class="nt-connected-group nt-connected-compact" id="nt-pomo-modes" role="radiogroup" aria-label="Timer mode">
+                <button type="button" role="radio" data-mode="focus" aria-checked="true" class="nt-seg-active">Focus</button>
+                <button type="button" role="radio" data-mode="short" aria-checked="false">Short</button>
+                <button type="button" role="radio" data-mode="long" aria-checked="false">Long</button>
+              </div>
+              <div class="nt-pomo-actions">
+                <button type="button" class="nt-pomo-primary" id="nt-pomo-toggle" data-running="false">
+                  <span>Start</span>
+                </button>
+                <button type="button" class="nt-pomo-secondary" id="nt-pomo-reset" aria-label="Reset timer">Reset</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="nt-widget-card nt-notes-card" id="nt-widget-notes" role="dialog" aria-label="Scratchpad" hidden>
+          <div class="nt-widget-header">
+            <div class="nt-widget-title-wrap">
+              <m3e-shape class="nt-widget-dot nt-widget-dot-tertiary" name="4-leaf-clover" aria-hidden="true"></m3e-shape>
+              <label class="nt-widget-title" for="nt-notes-input">Scratchpad</label>
+            </div>
+            <div class="nt-notes-actions">
+              <span class="nt-widget-pill" id="nt-notes-count">0 words</span>
+              <button type="button" class="nt-mini-btn" id="nt-notes-copy">Copy</button>
+              <button type="button" class="nt-mini-btn" id="nt-notes-clear">Clear</button>
+              <button type="button" class="nt-widget-close" data-widget-close aria-label="Close scratchpad">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="nt-notes-input"
+            class="nt-notes-textarea"
+            placeholder="Jot down quick thoughts, tasks, or snippets…"
+            maxlength="4000"
+            rows="4"
+          ></textarea>
+        </article>
+
+        <article class="nt-widget-card nt-tasks-card" id="nt-widget-tasks" role="dialog" aria-label="Daily tasks" hidden>
+          <div class="nt-widget-header">
+            <div class="nt-widget-title-wrap">
+              <m3e-shape class="nt-widget-dot nt-widget-dot-secondary" name="7-sided-cookie" aria-hidden="true"></m3e-shape>
+              <label class="nt-widget-title" for="nt-tasks-input">Daily tasks</label>
+            </div>
+            <div class="nt-notes-actions">
+              <span class="nt-widget-pill" id="nt-tasks-count">0/0 done</span>
+              <button type="button" class="nt-mini-btn" id="nt-tasks-clear" hidden>Clear done</button>
+              <button type="button" class="nt-widget-close" data-widget-close aria-label="Close daily tasks">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 19 5 17.6 10.6 12 5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="nt-tasks-progress" id="nt-tasks-progress" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="nt-tasks-progress-fill" id="nt-tasks-progress-fill"></div>
+          </div>
+          <div class="nt-tasks-input-row">
+            <input
+              id="nt-tasks-input"
+              class="nt-tasks-input"
+              type="text"
+              maxlength="120"
+              placeholder="Add a daily goal…"
+              aria-label="New daily task"
+            >
+            <button type="button" class="nt-tasks-add-btn" id="nt-tasks-add" aria-label="Add task">+</button>
+          </div>
+          <ul class="nt-tasks-list" id="nt-tasks-list"></ul>
+        </article>
+      </div>
+
+      <div class="nt-corner-dock" id="nt-corner-dock" role="toolbar" aria-label="Quick widgets and settings">
+        <button
+          class="nt-corner-btn"
+          id="nt-trigger-focus"
+          type="button"
+          data-widget-trigger="focus"
+          aria-label="Focus timer"
+          aria-controls="nt-widget-focus"
+          aria-expanded="false"
+          title="Focus timer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 1h6v2H9V1Zm3 4a8 8 0 1 0 8 8 7.96 7.96 0 0 0-1.91-5.18l1.42-1.42-1.41-1.41-1.42 1.42A7.94 7.94 0 0 0 12 5Zm0 2a6 6 0 1 1-6 6 6 6 0 0 1 6-6Zm-1 2v5l4.25 2.52.75-1.23-3.5-2.08V9H11Z"/></svg>
+          <span class="nt-corner-pill" id="nt-trigger-focus-pill" hidden></span>
+        </button>
+
+        <button
+          class="nt-corner-btn"
+          id="nt-trigger-notes"
+          type="button"
+          data-widget-trigger="notes"
+          aria-label="Scratchpad"
+          aria-controls="nt-widget-notes"
+          aria-expanded="false"
+          title="Scratchpad"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9l7-7V5a2 2 0 0 0-2-2Zm0 10h-5a1 1 0 0 0-1 1v5H5V5h14v8Zm-3-5H8v2h8V8Zm-3 4H8v2h5v-2Z"/></svg>
+          <span class="nt-corner-pill" id="nt-trigger-notes-pill" hidden></span>
+        </button>
+
+        <button
+          class="nt-corner-btn"
+          id="nt-trigger-tasks"
+          type="button"
+          data-widget-trigger="tasks"
+          aria-label="Daily tasks"
+          aria-controls="nt-widget-tasks"
+          aria-expanded="false"
+          title="Daily tasks"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 16H5V5h14v14ZM17.99 9l-1.41-1.42-6.59 6.59-2.58-2.57-1.42 1.41 4 3.99 8-8Z"/></svg>
+          <span class="nt-corner-pill" id="nt-trigger-tasks-pill" hidden></span>
+        </button>
+
+        <button class="nt-settings-button" id="nt-open-settings" type="button" aria-label="Make it yours" aria-controls="nt-sheet" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Zm7.43-2.53.04-.97-.04-.97 2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64L4.57 11l-.04.97.04.97-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65a7.7 7.7 0 0 0 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65Z"/></svg>
+          <span>Make it yours</span>
+        </button>
+      </div>
 
       <div class="nt-scrim" id="nt-scrim" hidden></div>
       <aside class="nt-sheet" id="nt-sheet" role="dialog" aria-modal="true" aria-labelledby="nt-sheet-title" inert>
