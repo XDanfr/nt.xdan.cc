@@ -98,6 +98,8 @@ export const DEFAULTS = {
   showNotesWidget: false,
   showTasks: false,
   showWeather: false,
+  seasonalTouches: false,
+  seasonalPeriod: "",
   showWorldClocks: false,
   worldClockZones: ["UTC", "America/New_York", "Europe/London", "Asia/Tokyo"],
   weatherCity: "",
@@ -134,6 +136,30 @@ export const DEFAULTS = {
     { name: "XDan", url: "https://xdan.cc", group: "Dev", icon: "", tone: "primary" },
   ],
 };
+
+export const SEASONAL_PERIOD_RE = /^\d{4}-(dec|off)$/;
+
+export function getSeasonalPeriod(date = new Date()) {
+  const year = date.getFullYear();
+  return date.getMonth() === 11 ? `${year}-dec` : `${year}-off`;
+}
+
+export function resolveSeasonalSnow(settings, date = new Date()) {
+  const period = getSeasonalPeriod(date);
+  const storedPeriod = typeof settings?.seasonalPeriod === "string" ? settings.seasonalPeriod : "";
+  if (storedPeriod !== period) {
+    return {
+      enabled: period.endsWith("-dec"),
+      period,
+      changed: true,
+    };
+  }
+  return {
+    enabled: Boolean(settings?.seasonalTouches),
+    period,
+    changed: false,
+  };
+}
 
 export function normaliseUrl(value) {
   const trimmed = String(value ?? "").trim();
@@ -295,6 +321,9 @@ export function sanitiseSettings(raw) {
   );
 
   result.activeGroup = String(result.activeGroup ?? "all").slice(0, 18) || "all";
+  result.seasonalPeriod = SEASONAL_PERIOD_RE.test(String(raw.seasonalPeriod ?? ""))
+    ? String(raw.seasonalPeriod)
+    : "";
   result.scratchpad = String(raw.scratchpad ?? "").slice(0, 4000);
   result.pomodoro = sanitisePomodoro(raw.pomodoro);
 

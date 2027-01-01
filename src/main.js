@@ -13,9 +13,10 @@ import "./styles/shortcuts.css";
 import "./styles/widgets.css";
 import "./styles/settings.css";
 
-import { FONTS, loadSettings, saveSettings } from "./modules/storage.js";
+import { FONTS, loadSettings, resolveSeasonalSnow, saveSettings } from "./modules/storage.js";
 import { applyThemeTokens } from "./modules/theme.js";
 import { applyWallpaperLayer, resolveEffectiveSeedColor } from "./modules/wallpapers.js";
+import { createSeasonalSnow } from "./snow.js";
 import { createClockController } from "./modules/clock.js";
 import { createSearchController } from "./modules/search.js";
 import { createShortcutsController } from "./modules/shortcuts.js";
@@ -37,15 +38,29 @@ function mount(scope) {
   const reduceMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 
   let settings = loadSettings();
+  const seasonal = resolveSeasonalSnow(settings);
+  if (seasonal.changed) {
+    settings = {
+      ...settings,
+      seasonalTouches: seasonal.enabled,
+      seasonalPeriod: seasonal.period,
+    };
+    saveSettings(settings);
+  }
 
   const getSettings = () => settings;
   const setSettings = (next) => {
-    settings = next;
+    const nextSeasonal = resolveSeasonalSnow(next);
+    settings = nextSeasonal.changed
+      ? { ...next, seasonalTouches: nextSeasonal.enabled, seasonalPeriod: nextSeasonal.period }
+      : next;
     saveSettings(settings);
     settingsCtrl.pulseSaved();
   };
   const isPlayful = () => settings.motionScheme === "expressive" && !reduceMotionQuery.matches;
   const isDarkMode = () => settings.scheme === "dark" || (settings.scheme === "auto" && darkQuery.matches);
+
+  const snowCtrl = createSeasonalSnow(themeEl, { isCalm: () => !isPlayful() });
 
   function update(patch, options = {}) {
     settings = { ...settings, ...patch };
@@ -169,6 +184,9 @@ function mount(scope) {
     widgetsCtrl.apply();
     if (!options.skipRenderShortcuts) shortcutsCtrl.render();
     settingsCtrl.sync(effectiveSeed);
+    snowCtrl.setEnabled(Boolean(settings.seasonalTouches));
+    snowCtrl.refreshPalette();
+    snowCtrl.refreshSurfaces();
   }
 
   scope.listen(darkQuery, "change", () => apply());
@@ -176,6 +194,7 @@ function mount(scope) {
 
   apply();
   clockCtrl.start();
+  scope.cleanup(() => snowCtrl.setEnabled(false));
 
   if (!matchMedia("(pointer: coarse)").matches) {
     searchCtrl.focus();

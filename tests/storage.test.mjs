@@ -4,8 +4,10 @@ import {
   DEFAULTS,
   SCHEMA_VERSION,
   createExportPayload,
+  getSeasonalPeriod,
   migrateSettings,
   normaliseUrl,
+  resolveSeasonalSnow,
 } from "../src/modules/storage.js";
 
 test("migrateSettings upgrades legacy v1 bare localStorage object with zero data loss", () => {
@@ -144,4 +146,43 @@ test("v2 storage supports Wave 2 tasks and world clock zones with backward-compa
   ]);
   assert.equal(roundTrip.showWorldClocks, true);
   assert.deepEqual(roundTrip.worldClockZones, ["UTC", "Asia/Tokyo", "Europe/London", "America/New_York"]);
+});
+
+test("seasonal snow period auto-enables on Dec 1, auto-disables on Jan 1, and preserves manual overrides", () => {
+  const nov30 = new Date(2026, 10, 30);
+  const dec1 = new Date(2026, 11, 1);
+  const dec15 = new Date(2026, 11, 15);
+  const jan1 = new Date(2027, 0, 1);
+  const jan10 = new Date(2027, 0, 10);
+  const nextDec1 = new Date(2027, 11, 1);
+
+  assert.equal(getSeasonalPeriod(nov30), "2026-off");
+  assert.equal(getSeasonalPeriod(dec1), "2026-dec");
+  assert.equal(getSeasonalPeriod(jan1), "2027-off");
+  assert.equal(getSeasonalPeriod(nextDec1), "2027-dec");
+
+  // Fresh install defaults ON in December, OFF outside December
+  assert.deepEqual(resolveSeasonalSnow(DEFAULTS, dec1), { enabled: true, period: "2026-dec", changed: true });
+  assert.deepEqual(resolveSeasonalSnow(DEFAULTS, jan1), { enabled: false, period: "2027-off", changed: true });
+
+  // Manual OFF in December sticks during December
+  const decManualOff = { seasonalTouches: false, seasonalPeriod: "2026-dec" };
+  assert.deepEqual(resolveSeasonalSnow(decManualOff, dec15), { enabled: false, period: "2026-dec", changed: false });
+
+  // Jan 1 transitions 2026-dec -> 2027-off and auto-disables
+  const decOn = { seasonalTouches: true, seasonalPeriod: "2026-dec" };
+  assert.deepEqual(resolveSeasonalSnow(decOn, jan1), { enabled: false, period: "2027-off", changed: true });
+
+  // Manual ON in January sticks during the off period
+  const janManualOn = { seasonalTouches: true, seasonalPeriod: "2027-off" };
+  assert.deepEqual(resolveSeasonalSnow(janManualOn, jan10), { enabled: true, period: "2027-off", changed: false });
+
+  // Next Dec 1 transitions 2027-off -> 2027-dec and auto-re-enables
+  const offState = { seasonalTouches: false, seasonalPeriod: "2027-off" };
+  assert.deepEqual(resolveSeasonalSnow(offState, nextDec1), { enabled: true, period: "2027-dec", changed: true });
+
+  // Invalid seasonalPeriod sanitizes to empty string
+  const sanitized = migrateSettings({ seasonalPeriod: "bad-value", seasonalTouches: true });
+  assert.equal(sanitized.seasonalPeriod, "");
+  assert.equal(sanitized.seasonalTouches, true);
 });

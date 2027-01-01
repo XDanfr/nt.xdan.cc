@@ -5,6 +5,7 @@ import {
   MAX_WORLD_CLOCKS,
   WORLD_CLOCK_ZONES,
   createExportPayload,
+  getSeasonalPeriod,
   migrateSettings,
 } from "./storage.js";
 import { AXIS_SWATCHES, decodeThemeCode, encodeThemeCode } from "./theme.js";
@@ -287,6 +288,10 @@ export function createSettingsController({
       const key = control.dataset.key;
       if (key === "suggestions" && control.checked && !(await allowSuggestionsPermission())) {
         control.checked = false;
+        return;
+      }
+      if (key === "seasonalTouches") {
+        update({ seasonalTouches: control.checked, seasonalPeriod: getSeasonalPeriod() });
         return;
       }
       update({ [key]: control.checked });
