@@ -1,0 +1,430 @@
+/* Expressive Widget Dock: Focus / Pomodoro Mini-Timer & Scratchpad Note Card */
+
+.nt-widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+/* Optical nested radii: outer 28px, padding 16px -> inner controls 12px (or full pills) */
+.nt-widget-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    background-color var(--nt-dur-effects-default) var(--nt-effects-default),
+    box-shadow var(--nt-dur-effects-default) var(--nt-effects-default),
+    transform var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-has-wallpaper .nt-widget-card {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container-high) 80%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.nt-pomo-card.nt-pomo-running {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 28%, var(--md-sys-color-surface-container-high));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 50%, transparent);
+}
+
+.nt-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nt-widget-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nt-widget-dot {
+  --m3e-shape-size: 16px;
+  --m3e-shape-container-color: var(--md-sys-color-primary);
+}
+
+.nt-widget-dot-tertiary {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary);
+}
+
+.nt-widget-dot-secondary {
+  --m3e-shape-container-color: var(--md-sys-color-secondary);
+}
+
+.nt-pomo-running .nt-widget-dot {
+  animation: nt-spin 8s linear infinite;
+}
+
+.nt-widget-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--md-sys-color-on-surface);
+}
+
+.nt-widget-pill {
+  padding: 3px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pomodoro body */
+.nt-pomo-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nt-pomo-ring-wrap {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+}
+
+.nt-pomo-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.nt-pomo-ring circle {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.nt-pomo-ring-track {
+  stroke: var(--md-sys-color-surface-container-highest);
+}
+
+.nt-pomo-ring-fill {
+  stroke: var(--md-sys-color-primary);
+  transition: stroke-dashoffset var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-pomo-time {
+  position: relative;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-pomo-controls {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.nt-pomo-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.nt-pomo-primary,
+.nt-pomo-secondary {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  font: 600 13px/1 var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default),
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-pomo-primary {
+  flex: 1;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.nt-pomo-primary[data-running="true"] {
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.nt-pomo-secondary {
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.nt-pomo-primary:active,
+.nt-pomo-secondary:active {
+  scale: 0.94;
+}
+
+/* Scratchpad Notes Card */
+.nt-notes-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nt-mini-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  font: 600 11px/1 var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-mini-btn:hover {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Optical inner radius: outer 28px - 16px padding = 12px */
+.nt-notes-textarea {
+  width: 100%;
+  min-height: 76px;
+  max-height: 180px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  resize: vertical;
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font: 400 14px/20px var(--nt-font), system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-notes-textarea:focus {
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-tertiary);
+}
+
+.nt-notes-textarea::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Daily Tasks / Quick Checklist Card */
+.nt-tasks-progress {
+  height: 6px;
+  width: 100%;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-highest);
+  overflow: hidden;
+}
+
+.nt-tasks-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary);
+  transition: width var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-tasks-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nt-tasks-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  font: 400 13px/18px var(--nt-font), system-ui, sans-serif;
+  outline: none;
+  transition: box-shadow var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-tasks-input:focus {
+  box-shadow: inset 0 0 0 2px var(--md-sys-color-secondary);
+}
+
+.nt-tasks-input::placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.nt-tasks-add-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font: 700 18px/1 var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default),
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-tasks-add-btn:hover {
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+}
+
+.nt-tasks-add-btn:active {
+  scale: 0.92;
+}
+
+.nt-tasks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 176px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nt-tasks-empty {
+  padding: 10px 4px;
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  text-align: center;
+}
+
+.nt-task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-surface-container);
+  transition: background-color var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-task-item:hover {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.nt-task-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid var(--md-sys-color-outline);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--md-sys-color-on-secondary);
+  cursor: pointer;
+  transition:
+    border-radius var(--nt-dur-spatial-fast) var(--nt-spring-fast),
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    border-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-task-check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    transform var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-task-check[aria-checked="true"] {
+  border-radius: var(--md-sys-shape-corner-full);
+  border-color: var(--md-sys-color-secondary);
+  background: var(--md-sys-color-secondary);
+}
+
+.nt-task-check[aria-checked="true"] svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nt-task-check:active {
+  scale: 0.85;
+}
+
+.nt-task-pop .nt-task-check {
+  animation: nt-task-spring var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+@keyframes nt-task-spring {
+  0% { scale: 0.72; }
+  60% { scale: 1.12; }
+  100% { scale: 1; }
+}
+
+.nt-task-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--md-sys-color-on-surface);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    opacity var(--nt-dur-effects-default) var(--nt-effects-default),
+    color var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-task-item[data-done="true"] .nt-task-text {
+  text-decoration: line-through;
+  opacity: 0.52;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.nt-task-remove {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  font: 600 15px/1 var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-task-item:hover .nt-task-remove,
+.nt-task-item:focus-within .nt-task-remove {
+  opacity: 1;
+}
+
+.nt-task-remove:hover {
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}

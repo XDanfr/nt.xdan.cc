@@ -1,0 +1,68 @@
+/* Material 3 Expressive (2025) Design Tokens: 10-step corner scale, optical nested radii, & ODE spring linear() curves */
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/outfit-variable.woff2") format("woff2");
+}
+
+:root {
+  /* 10-step M3 Expressive Corner Scale */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Segmented Stacked Card & Connected Group Radii (Tempo / M3E benchmark) */
+  --nt-seg-outer: 26px;
+  --nt-seg-inner: 6px;
+  --nt-seg-gap: 3px;
+
+  /* Cubic-bezier fallbacks for browsers without CSS linear() */
+  --nt-spring-fast: cubic-bezier(0.42, 1.67, 0.21, 0.90);
+  --nt-spring-default: cubic-bezier(0.38, 1.21, 0.22, 1.00);
+  --nt-spring-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --nt-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1.00);
+  --nt-effects-default: cubic-bezier(0.34, 0.80, 0.34, 1.00);
+  --nt-effects-slow: cubic-bezier(0.34, 0.88, 0.34, 1.00);
+
+  --nt-dur-spatial-fast: 380ms;
+  --nt-dur-spatial-default: 460ms;
+  --nt-dur-spatial-slow: 600ms;
+  --nt-dur-effects-fast: 150ms;
+  --nt-dur-effects-default: 220ms;
+  --nt-dur-effects-slow: 300ms;
+}
+
+/* Official M3E ODE-computed spring linear() curves:
+ * Spatial = underdamped bounce (shapes, cards, sheets, scale/translate/rotate)
+ * Effects = critically damped zeta=1.0 (colour, opacity, border-radius -> NEVER overshoots!)
+ */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --nt-spring-fast: linear(0, 0.1172, 0.365, 0.6284, 0.8443, 0.9897, 1.0677, 1.094, 1.0878, 1.0661, 1.0407, 1.0189, 1.0036, 0.9948, 0.9913, 0.9914, 0.9932, 0.9956, 0.9978, 0.9994, 1);
+    --nt-spring-default: linear(0, 0.0664, 0.2129, 0.3836, 0.5466, 0.6859, 0.7963, 0.8783, 0.9357, 0.9733, 0.9962, 1.0085, 1.014, 1.0151, 1.0139, 1.0116, 1.009, 1.0066, 1.0045, 1.0029, 1);
+    --nt-spring-slow: linear(0, 0.0664, 0.213, 0.3838, 0.5468, 0.6862, 0.7965, 0.8785, 0.9358, 0.9734, 0.9962, 1.0086, 1.014, 1.0151, 1.0139, 1.0116, 1.009, 1.0066, 1.0045, 1.0029, 1);
+    --nt-effects-fast: linear(0, 0.0719, 0.2185, 0.3778, 0.5223, 0.6426, 0.7376, 0.8102, 0.8643, 0.9039, 0.9324, 0.9528, 0.9673, 0.9774, 0.9844, 0.9893, 0.9927, 0.995, 0.9966, 0.9977, 1);
+    --nt-effects-default: linear(0, 0.0715, 0.2173, 0.376, 0.5203, 0.6405, 0.7357, 0.8085, 0.8628, 0.9027, 0.9315, 0.9521, 0.9667, 0.977, 0.9841, 0.9891, 0.9926, 0.9949, 0.9965, 0.9977, 1);
+    --nt-effects-slow: linear(0, 0.0713, 0.217, 0.3756, 0.5198, 0.64, 0.7352, 0.8081, 0.8625, 0.9024, 0.9313, 0.9519, 0.9666, 0.9769, 0.984, 0.989, 0.9925, 0.9949, 0.9965, 0.9976, 1);
+  }
+}
+
+/* Calm motion scheme swaps spatial bounce to M3 Standard critically-tamed curves */
+#nt-theme[data-motion="calm"] {
+  --nt-spring-fast: var(--nt-effects-fast);
+  --nt-spring-default: var(--nt-effects-default);
+  --nt-spring-slow: var(--nt-effects-slow);
+  --nt-dur-spatial-fast: 200ms;
+  --nt-dur-spatial-default: 260ms;
+  --nt-dur-spatial-slow: 360ms;
+}

@@ -1,0 +1,180 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--md-sys-color-surface, #10140f);
+}
+
+/* Hide until M3E custom elements upgrade so nothing flashes unstyled */
+html:not(.nt-ready) body {
+  visibility: hidden;
+}
+
+#nt-theme {
+  --nt-font: "Outfit";
+  --nt-shell-gap: 28px;
+  --nt-clock-size: 136px;
+  --nt-tile-size: 56px;
+  position: relative;
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--nt-font), system-ui, sans-serif;
+  transition:
+    background-color var(--nt-dur-effects-slow) var(--nt-effects-slow),
+    color var(--nt-dur-effects-slow) var(--nt-effects-slow);
+}
+
+#nt-theme [hidden] {
+  display: none !important;
+}
+
+/* Density modes */
+#nt-theme[data-density="cozy"] {
+  --nt-shell-gap: 36px;
+  --nt-clock-size: 148px;
+  --nt-tile-size: 62px;
+}
+
+#nt-theme[data-density="compact"] {
+  --nt-shell-gap: 18px;
+  --nt-clock-size: 112px;
+  --nt-tile-size: 50px;
+}
+
+/* Wallpaper & Ambient Procedural Mesh Layer */
+.nt-wallpaper {
+  position: fixed;
+  inset: -24px;
+  background: center / cover no-repeat;
+  filter: blur(var(--nt-blur, 0px));
+  transform: scale(1.03);
+  transition:
+    filter var(--nt-dur-effects-slow) var(--nt-effects-slow),
+    opacity var(--nt-dur-effects-slow) var(--nt-effects-slow);
+}
+
+.nt-has-wallpaper .nt-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--md-sys-color-surface);
+  opacity: var(--nt-dim, 0.4);
+  transition: opacity var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+/* Subtle procedural grain over ambient mesh wallpapers for crisp richness */
+.nt-has-ambient .nt-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.22;
+}
+
+.nt-has-wallpaper .nt-backdrop {
+  display: none;
+}
+
+.nt-has-ambient .nt-backdrop m3e-shape {
+  opacity: 0.16;
+}
+
+/* Ambient breathing M3E backdrop shapes */
+.nt-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nt-backdrop m3e-shape {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  --m3e-shape-size: var(--size);
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+  --m3e-shape-transition: clip-path 2400ms var(--nt-effects-slow);
+  opacity: 0.34;
+  animation: nt-drift 24s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.nt-backdrop m3e-shape:nth-child(even) {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+  opacity: 0.26;
+}
+
+@keyframes nt-drift {
+  0% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 2vw -3vh; rotate: 24deg; }
+  100% { translate: -2vw 2vh; rotate: -14deg; }
+}
+
+.nt-still .nt-backdrop m3e-shape {
+  animation: none;
+  --m3e-shape-transition: none;
+}
+
+/* Main viewport shell */
+.nt-shell {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: 36px 20px 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nt-shell-gap);
+}
+
+.nt-shell > * {
+  flex-shrink: 0;
+}
+
+/* Wallpaper glass containment for guaranteed text contrast */
+.nt-has-wallpaper .nt-clock-text,
+.nt-has-wallpaper .nt-shortcuts {
+  padding: 16px 24px;
+  border-radius: var(--md-sys-shape-corner-extra-large);
+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 76%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.nt-has-wallpaper .nt-shortcuts {
+  padding: 10px;
+}
+
+.nt-has-wallpaper .nt-chip,
+.nt-has-wallpaper .nt-group-pill {
+  background: color-mix(in srgb, var(--md-sys-color-surface-container) 76%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nt-theme,
+  #nt-theme *,
+  #nt-theme *::before,
+  #nt-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #nt-theme m3e-shape {
+    --m3e-shape-transition: none !important;
+  }
+}

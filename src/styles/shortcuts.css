@@ -1,0 +1,342 @@
+/* Shortcuts Area: Group Filter Pills, Tonal Badges, Drag-and-Drop & Alt+1..9 Keycaps */
+
+.nt-shortcut-area {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.nt-shortcut-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: min(100%, 680px);
+}
+
+.nt-shortcut-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nt-group-pill {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 13px/20px var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-group-pill:hover {
+  background: var(--md-sys-color-surface-container-highest);
+}
+
+.nt-group-pill:active {
+  scale: 0.95;
+}
+
+.nt-group-pill[aria-pressed="true"] {
+  border-radius: var(--md-sys-shape-corner-medium);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-weight: 700;
+}
+
+.nt-chip {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font: 500 13px/20px var(--nt-font), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    background-color var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    border-radius var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-chip:hover {
+  background: var(--md-sys-color-surface-container);
+}
+
+.nt-chip[aria-pressed="true"] {
+  border-radius: var(--md-sys-shape-corner-small);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
+}
+
+.nt-chip svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.nt-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nt-shortcut-item {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  transition:
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast),
+    opacity var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-shortcuts .nt-shortcut {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 88px;
+  padding: 10px 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-large-increased);
+  background: none;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-shortcuts .nt-shortcut:hover,
+.nt-shortcuts .nt-shortcut:focus-visible {
+  background: var(--md-sys-color-surface-container);
+  outline: none;
+}
+
+.nt-editing .nt-shortcut-item:not(:last-child) {
+  cursor: grab;
+}
+
+.nt-editing .nt-shortcut-item:not(:last-child) .nt-shortcut {
+  cursor: inherit;
+  background: var(--md-sys-color-surface-container);
+}
+
+.nt-dragging {
+  opacity: 0.4;
+  scale: 0.9;
+}
+
+.nt-drop {
+  scale: 1.08;
+}
+
+.nt-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--nt-tile-size);
+  height: var(--nt-tile-size);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.nt-tile > * {
+  grid-area: 1 / 1;
+}
+
+.nt-tile m3e-shape {
+  position: absolute;
+  inset: 0;
+  --m3e-shape-size: var(--nt-tile-size);
+  --m3e-shape-container-color: var(--md-sys-color-surface-container-highest);
+  --m3e-shape-transition: clip-path var(--nt-dur-spatial-default) var(--nt-spring-fast);
+  transition:
+    rotate var(--nt-dur-spatial-default) var(--nt-spring-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+/* Vibrant M3E Tonal Badge Roles */
+.nt-shortcut-item[data-tone="primary"] .nt-tile {
+  color: var(--md-sys-color-on-primary-container);
+}
+.nt-shortcut-item[data-tone="primary"] .nt-tile m3e-shape {
+  --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-primary-container) 78%, var(--md-sys-color-surface-container-highest));
+}
+
+.nt-shortcut-item[data-tone="secondary"] .nt-tile {
+  color: var(--md-sys-color-on-secondary-container);
+}
+.nt-shortcut-item[data-tone="secondary"] .nt-tile m3e-shape {
+  --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-secondary-container) 82%, var(--md-sys-color-surface-container-highest));
+}
+
+.nt-shortcut-item[data-tone="tertiary"] .nt-tile {
+  color: var(--md-sys-color-on-tertiary-container);
+}
+.nt-shortcut-item[data-tone="tertiary"] .nt-tile m3e-shape {
+  --m3e-shape-container-color: color-mix(in srgb, var(--md-sys-color-tertiary-container) 82%, var(--md-sys-color-surface-container-highest));
+}
+
+.nt-shortcut-item[data-tone="surface"] .nt-tile {
+  color: var(--md-sys-color-on-surface);
+}
+.nt-shortcut-item[data-tone="surface"] .nt-tile m3e-shape {
+  --m3e-shape-container-color: var(--md-sys-color-surface-container-highest);
+}
+
+.nt-shortcut-item:hover .nt-tile m3e-shape,
+.nt-shortcut-item:focus-within .nt-tile m3e-shape {
+  rotate: 18deg;
+  scale: 1.06;
+}
+
+.nt-shortcut-item[data-tone="primary"]:hover .nt-tile m3e-shape {
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+}
+.nt-shortcut-item[data-tone="secondary"]:hover .nt-tile m3e-shape {
+  --m3e-shape-container-color: var(--md-sys-color-secondary-container);
+}
+.nt-shortcut-item[data-tone="tertiary"]:hover .nt-tile m3e-shape {
+  --m3e-shape-container-color: var(--md-sys-color-tertiary-container);
+}
+
+.nt-tile img {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.nt-letter {
+  position: relative;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nt-letter:has(+ img) {
+  visibility: hidden;
+}
+
+.nt-tile svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* Quick-launch Alt+1..9 badge (revealed when holding Alt) */
+.nt-kbd-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  scale: 0.7;
+  pointer-events: none;
+  transition:
+    opacity var(--nt-dur-effects-fast) var(--nt-effects-fast),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast);
+}
+
+.nt-show-kbds .nt-kbd-badge {
+  opacity: 1;
+  scale: 1;
+}
+
+.nt-label {
+  max-width: 100%;
+  padding: 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.nt-tools {
+  display: flex;
+  gap: 2px;
+}
+
+.nt-tools button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nt-seg-inner);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  cursor: pointer;
+  transition: border-radius var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-tools button:first-child {
+  border-radius: 14px var(--nt-seg-inner) var(--nt-seg-inner) 14px;
+}
+
+.nt-tools button:last-child {
+  border-radius: var(--nt-seg-inner) 14px 14px var(--nt-seg-inner);
+}
+
+.nt-tools button:hover:not(:disabled) {
+  border-radius: 14px;
+}
+
+.nt-tools button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.nt-tools svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.nt-edit-hint {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 600px) {
+  .nt-shortcuts .nt-shortcut {
+    width: 76px;
+  }
+}

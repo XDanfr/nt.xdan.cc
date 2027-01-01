@@ -12,13 +12,13 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <m3e-theme id="nt-theme" color="#77DD77" variant="vibrant" scheme="auto" motion="expressive" strong-focus>
+    <m3e-theme id="nt-theme" color="#3DD68C" variant="expressive" scheme="auto" motion="expressive" strong-focus>
       <div class="nt-wallpaper" id="nt-wallpaper" aria-hidden="true"></div>
       <div class="nt-backdrop" id="nt-backdrop" aria-hidden="true"></div>
 
       <main class="nt-shell">
         <section class="nt-hero" id="nt-hero" aria-label="Clock">
-          <button class="nt-clock-shape" id="nt-clock-shape" type="button" aria-label="Change shape">
+          <button class="nt-clock-shape" id="nt-clock-shape" type="button" aria-label="Change clock shape" title="Click to morph shape">
             <m3e-shape id="nt-morph" name="9-sided-cookie" aria-hidden="true"></m3e-shape>
             <span class="nt-date" id="nt-date-day"></span>
             <svg class="nt-analogue" id="nt-analogue" viewBox="0 0 100 100" aria-hidden="true">
@@ -28,42 +28,143 @@
               <circle cx="50" cy="50" r="4"/>
             </svg>
           </button>
+
           <div class="nt-clock-text">
-            <p class="nt-greeting" id="nt-greeting"></p>
+            <div class="nt-hero-meta">
+              <p class="nt-greeting" id="nt-greeting"></p>
+              <span class="nt-weather" id="nt-weather" hidden></span>
+            </div>
             <time class="nt-time" id="nt-time"></time>
             <p class="nt-date-long" id="nt-date"></p>
+            <div class="nt-world-clocks" id="nt-world-clocks" aria-label="World clocks" hidden></div>
           </div>
         </section>
 
         <form class="nt-search" id="nt-search" role="search" autocomplete="off">
-         <div class="nt-search-box" id="nt-search-box">
-          <div class="nt-search-row">
-          <span class="nt-search-icon" id="nt-search-icon" aria-hidden="true">
-            <m3e-shape name="circle"></m3e-shape>
-            <svg viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 0 1 5.18 10.43l5.45 5.44-1.42 1.42-5.44-5.45A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
-          </span>
-          <input id="nt-query" name="q" type="search" placeholder="Search the web" aria-label="Search the web" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nt-suggestions">
-          <span class="nt-engine" id="nt-engine-label"></span>
-          <button class="nt-mic" id="nt-mic" type="button" aria-label="Search by voice" hidden>
-            <m3e-shape name="circle"></m3e-shape>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
-          </button>
+          <div class="nt-search-box" id="nt-search-box">
+            <div class="nt-search-row">
+              <span class="nt-search-icon" id="nt-search-icon" aria-hidden="true">
+                <m3e-shape name="circle"></m3e-shape>
+                <svg viewBox="0 0 24 24"><path d="M9.5 3a6.5 6.5 0 0 1 5.18 10.43l5.45 5.44-1.42 1.42-5.44-5.45A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></svg>
+              </span>
+              <input
+                id="nt-query"
+                name="q"
+                type="search"
+                placeholder="Search the web, sites, or type > commands"
+                aria-label="Search the web or filter shortcuts"
+                enterkeyhint="search"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="nt-suggestions"
+              >
+              <kbd class="nt-search-kbd" aria-hidden="true">/</kbd>
+              <span class="nt-engine" id="nt-engine-label"></span>
+              <button class="nt-mic" id="nt-mic" type="button" aria-label="Search by voice" hidden>
+                <m3e-shape name="circle"></m3e-shape>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+              </button>
+            </div>
+            <div class="nt-suggestions-wrap" id="nt-suggestions-wrap">
+              <ul class="nt-suggestions" id="nt-suggestions" role="listbox"></ul>
+            </div>
           </div>
-          <div class="nt-suggestions-wrap" id="nt-suggestions-wrap">
-            <ul class="nt-suggestions" id="nt-suggestions" role="listbox"></ul>
-          </div>
-         </div>
         </form>
 
         <section class="nt-shortcut-area" id="nt-shortcut-area" aria-label="Shortcuts">
           <div class="nt-shortcut-bar">
+            <div class="nt-shortcut-groups" id="nt-shortcut-groups" role="group" aria-label="Shortcut groups"></div>
             <button type="button" class="nt-chip" id="nt-edit-toggle" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
               <span>Edit</span>
             </button>
           </div>
           <div class="nt-shortcuts" id="nt-shortcuts"></div>
-          <p class="nt-edit-hint" id="nt-edit-hint" hidden>Drag to rearrange, or use the arrows.</p>
+          <p class="nt-edit-hint" id="nt-edit-hint" hidden>Drag to rearrange, use arrows, or hold Alt+1–9 to quick-launch.</p>
+        </section>
+
+        <section class="nt-widgets" id="nt-widgets" aria-label="Widgets">
+          <article class="nt-widget-card nt-pomo-card" id="nt-widget-focus" aria-label="Focus timer">
+            <div class="nt-widget-header">
+              <div class="nt-widget-title-wrap">
+                <m3e-shape class="nt-widget-dot" name="soft-burst" aria-hidden="true"></m3e-shape>
+                <span class="nt-widget-title" id="nt-pomo-status">Focus</span>
+              </div>
+              <span class="nt-widget-pill" id="nt-pomo-sessions">0 done</span>
+            </div>
+            <div class="nt-pomo-body">
+              <div class="nt-pomo-ring-wrap">
+                <svg class="nt-pomo-ring" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="nt-pomo-ring-track" cx="32" cy="32" r="26"/>
+                  <circle class="nt-pomo-ring-fill" id="nt-pomo-ring-progress" cx="32" cy="32" r="26"/>
+                </svg>
+                <span class="nt-pomo-time" id="nt-pomo-time">25:00</span>
+              </div>
+              <div class="nt-pomo-controls">
+                <div class="nt-connected-group nt-connected-compact" id="nt-pomo-modes" role="radiogroup" aria-label="Timer mode">
+                  <button type="button" role="radio" data-mode="focus" aria-checked="true" class="nt-seg-active">Focus</button>
+                  <button type="button" role="radio" data-mode="short" aria-checked="false">Short</button>
+                  <button type="button" role="radio" data-mode="long" aria-checked="false">Long</button>
+                </div>
+                <div class="nt-pomo-actions">
+                  <button type="button" class="nt-pomo-primary" id="nt-pomo-toggle" data-running="false">
+                    <span>Start</span>
+                  </button>
+                  <button type="button" class="nt-pomo-secondary" id="nt-pomo-reset" aria-label="Reset timer">Reset</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="nt-widget-card nt-notes-card" id="nt-widget-notes" aria-label="Scratchpad" hidden>
+            <div class="nt-widget-header">
+              <div class="nt-widget-title-wrap">
+                <m3e-shape class="nt-widget-dot nt-widget-dot-tertiary" name="4-leaf-clover" aria-hidden="true"></m3e-shape>
+                <label class="nt-widget-title" for="nt-notes-input">Scratchpad</label>
+              </div>
+              <div class="nt-notes-actions">
+                <span class="nt-widget-pill" id="nt-notes-count">0 words</span>
+                <button type="button" class="nt-mini-btn" id="nt-notes-copy">Copy</button>
+                <button type="button" class="nt-mini-btn" id="nt-notes-clear">Clear</button>
+              </div>
+            </div>
+            <textarea
+              id="nt-notes-input"
+              class="nt-notes-textarea"
+              placeholder="Jot down quick thoughts, tasks, or snippets…"
+              maxlength="4000"
+              rows="3"
+            ></textarea>
+          </article>
+
+          <article class="nt-widget-card nt-tasks-card" id="nt-widget-tasks" aria-label="Daily tasks" hidden>
+            <div class="nt-widget-header">
+              <div class="nt-widget-title-wrap">
+                <m3e-shape class="nt-widget-dot nt-widget-dot-secondary" name="7-sided-cookie" aria-hidden="true"></m3e-shape>
+                <label class="nt-widget-title" for="nt-tasks-input">Daily tasks</label>
+              </div>
+              <div class="nt-notes-actions">
+                <span class="nt-widget-pill" id="nt-tasks-count">0/0 done</span>
+                <button type="button" class="nt-mini-btn" id="nt-tasks-clear" hidden>Clear done</button>
+              </div>
+            </div>
+            <div class="nt-tasks-progress" id="nt-tasks-progress" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="nt-tasks-progress-fill" id="nt-tasks-progress-fill"></div>
+            </div>
+            <div class="nt-tasks-input-row">
+              <input
+                id="nt-tasks-input"
+                class="nt-tasks-input"
+                type="text"
+                maxlength="120"
+                placeholder="Add a daily goal…"
+                aria-label="New daily task"
+              >
+              <button type="button" class="nt-tasks-add-btn" id="nt-tasks-add" aria-label="Add task">+</button>
+            </div>
+            <ul class="nt-tasks-list" id="nt-tasks-list"></ul>
+          </article>
         </section>
       </main>
 
@@ -83,99 +184,155 @@
 
         <div class="nt-sheet-body">
           <section class="nt-field">
-            <label for="nt-name"><h3>Name</h3></label>
-            <input id="nt-name" type="text" maxlength="32" placeholder="Your name">
+            <label for="nt-name"><h3>Your name</h3></label>
+            <input id="nt-name" type="text" maxlength="32" placeholder="For your greeting">
           </section>
 
           <section>
-            <h3>Page elements</h3>
-            <div class="nt-group nt-toggles">
-              <label><span>Clock</span><m3e-switch data-key="showClock" icons="selected"></m3e-switch></label>
-              <label><span>Seconds</span><m3e-switch data-key="showSeconds" icons="selected"></m3e-switch></label>
-              <label><span>Date</span><m3e-switch data-key="showDate" icons="selected"></m3e-switch></label>
-              <label><span>Greeting</span><m3e-switch data-key="showGreeting" icons="selected"></m3e-switch></label>
-              <label><span>Shortcuts</span><m3e-switch data-key="showShortcuts" icons="selected"></m3e-switch></label>
+            <h3>Dynamic colour</h3>
+            <div class="nt-swatches" id="nt-swatches" role="radiogroup" aria-label="Axis seed colour"></div>
+            <div class="nt-extracted-wrap" id="nt-extracted-wrap" hidden>
+              <span class="nt-sublabel">Extracted from wallpaper</span>
+              <div class="nt-swatches nt-swatches-sm" id="nt-extracted-swatches"></div>
+            </div>
+            <div class="nt-connected-group nt-connected-5" data-connected-key="variant" role="radiogroup" aria-label="Colour variant">
+              <button type="button" role="radio" data-value="expressive">Expressive</button>
+              <button type="button" role="radio" data-value="vibrant">Vibrant</button>
+              <button type="button" role="radio" data-value="tonal-spot">Tonal</button>
+              <button type="button" role="radio" data-value="fidelity">Fidelity</button>
+              <button type="button" role="radio" data-value="monochrome">Mono</button>
             </div>
           </section>
 
           <section>
-            <h3>Clock</h3>
-            <m3e-segmented-button data-key="clockStyle" aria-label="Clock style">
-              <m3e-button-segment value="digital">Digital</m3e-button-segment>
-              <m3e-button-segment value="analogue">Analogue</m3e-button-segment>
-            </m3e-segmented-button>
-            <div class="nt-group nt-toggles">
-              <label><span>24-hour time</span><m3e-switch data-key="hour24" icons="selected"></m3e-switch></label>
+            <h3>Appearance &amp; layout</h3>
+            <div class="nt-connected-group" data-connected-key="scheme" role="radiogroup" aria-label="Theme mode">
+              <button type="button" role="radio" data-value="auto">System</button>
+              <button type="button" role="radio" data-value="light">Light</button>
+              <button type="button" role="radio" data-value="dark">Dark</button>
+            </div>
+            <div class="nt-connected-group" data-connected-key="density" role="radiogroup" aria-label="Layout density">
+              <button type="button" role="radio" data-value="cozy">Cozy</button>
+              <button type="button" role="radio" data-value="balanced">Balanced</button>
+              <button type="button" role="radio" data-value="compact">Compact</button>
+            </div>
+            <div class="nt-connected-group" data-connected-key="motionScheme" role="radiogroup" aria-label="Motion style">
+              <button type="button" role="radio" data-value="expressive">Expressive motion</button>
+              <button type="button" role="radio" data-value="calm">Calm motion</button>
+            </div>
+            <div class="nt-theme-code-box">
+              <span class="nt-sublabel">Shareable theme code</span>
+              <input
+                id="nt-theme-code"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="Shareable theme code"
+                placeholder="nt-m3e:3dd68c:expressive:9-sided-cookie:none:auto"
+              >
+              <div class="nt-row">
+                <m3e-button id="nt-theme-code-copy" variant="tonal">Copy Theme Code</m3e-button>
+                <m3e-button id="nt-theme-code-apply" variant="filled">Apply Theme Code</m3e-button>
+              </div>
+              <p class="nt-theme-code-status" id="nt-theme-code-status" role="status" hidden></p>
             </div>
           </section>
 
           <section>
-            <h3>Appearance</h3>
-            <m3e-segmented-button data-key="scheme" aria-label="Theme">
-              <m3e-button-segment value="auto">System</m3e-button-segment>
-              <m3e-button-segment value="light">Light</m3e-button-segment>
-              <m3e-button-segment value="dark">Dark</m3e-button-segment>
-            </m3e-segmented-button>
+            <h3>Clock &amp; morph shape</h3>
+            <div class="nt-connected-group" data-connected-key="clockStyle" role="radiogroup" aria-label="Clock style">
+              <button type="button" role="radio" data-value="digital">Digital</button>
+              <button type="button" role="radio" data-value="analogue">Analogue</button>
+            </div>
+            <div class="nt-shape-gallery" id="nt-shape-gallery" role="radiogroup" aria-label="Clock shape"></div>
+            <div class="nt-seg-stack">
+              <label class="nt-seg-item"><span>24-hour time</span><m3e-switch data-key="hour24" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Show seconds</span><m3e-switch data-key="showSeconds" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Morph every minute<small>Gentle M3E shape shift</small></span><m3e-switch data-key="morphOnMinute" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>World clocks<small>Up to 4 secondary timezones</small></span><m3e-switch data-key="showWorldClocks" icons="selected"></m3e-switch></label>
+            </div>
+            <div class="nt-world-clock-config" id="nt-world-clock-config" hidden>
+              <span class="nt-sublabel">Timezones (<strong id="nt-world-clock-count">4/4</strong>)</span>
+              <div class="nt-tz-grid" id="nt-world-clock-zones" role="group" aria-label="World clock timezones"></div>
+            </div>
           </section>
 
           <section>
-            <h3>Your colour</h3>
-            <div class="nt-swatches" id="nt-swatches" role="radiogroup" aria-label="Accent colour"></div>
-            <m3e-segmented-button data-key="variant" aria-label="Colour style">
-              <m3e-button-segment value="tonal-spot">Calm</m3e-button-segment>
-              <m3e-button-segment value="vibrant">Vibrant</m3e-button-segment>
-              <m3e-button-segment value="expressive">Expressive</m3e-button-segment>
-            </m3e-segmented-button>
-          </section>
-
-          <section>
-            <h3>Your type</h3>
-            <div class="nt-fonts" id="nt-fonts" role="radiogroup" aria-label="Font"></div>
+            <h3>Page elements &amp; widgets</h3>
+            <div class="nt-seg-stack">
+              <label class="nt-seg-item"><span>Clock</span><m3e-switch data-key="showClock" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Date</span><m3e-switch data-key="showDate" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Greeting</span><m3e-switch data-key="showGreeting" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Shortcuts</span><m3e-switch data-key="showShortcuts" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Focus Pomodoro<small>25/5/15 min expressive timer</small></span><m3e-switch data-key="showFocusWidget" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Scratchpad notes<small>Auto-saved quick memo card</small></span><m3e-switch data-key="showNotesWidget" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Daily tasks<small>Expressive quick checklist</small></span><m3e-switch data-key="showTasks" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item"><span>Live weather<small>Optional Open-Meteo lookup</small></span><m3e-switch data-key="showWeather" icons="selected"></m3e-switch></label>
+            </div>
+            <div class="nt-weather-config" id="nt-weather-config" hidden>
+              <input id="nt-weather-city" type="text" maxlength="48" placeholder="City (blank = geolocation)">
+              <div class="nt-connected-group nt-connected-compact" data-connected-key="weatherUnit" role="radiogroup" aria-label="Temperature unit">
+                <button type="button" role="radio" data-value="c">°C</button>
+                <button type="button" role="radio" data-value="f">°F</button>
+              </div>
+            </div>
           </section>
 
           <section>
             <h3>Wallpaper</h3>
-            <div class="nt-wallpaper-options">
-              <m3e-segmented-button data-key="wallpaper" aria-label="Wallpaper">
-                <m3e-button-segment value="none">None</m3e-button-segment>
-                <m3e-button-segment value="image">Image</m3e-button-segment>
-              </m3e-segmented-button>
+            <div class="nt-connected-group" data-connected-key="wallpaper" role="radiogroup" aria-label="Wallpaper mode">
+              <button type="button" role="radio" data-value="none">None</button>
+              <button type="button" role="radio" data-value="ambient">Ambient</button>
+              <button type="button" role="radio" data-value="image">Image</button>
+            </div>
+            <div class="nt-ambient-gallery" id="nt-ambient-gallery" role="radiogroup" aria-label="Ambient gradient presets" hidden></div>
+            <div class="nt-wallpaper-image-controls" id="nt-wallpaper-image-controls" hidden>
               <div class="nt-row">
                 <m3e-button id="nt-wallpaper-pick" variant="tonal">Choose image</m3e-button>
                 <input id="nt-wallpaper-file" type="file" accept="image/*" hidden>
               </div>
-              <label class="nt-slider-row"><span>Dim</span><input id="nt-wallpaper-dim" type="range" min="0" max="80" step="5"></label>
+              <div class="nt-seg-stack">
+                <label class="nt-seg-item nt-slider-item">
+                  <span>Dim scrim <strong id="nt-wallpaper-dim-val">40%</strong></span>
+                  <input id="nt-wallpaper-dim" type="range" min="0" max="80" step="5">
+                </label>
+                <label class="nt-seg-item nt-slider-item">
+                  <span>Blur <strong id="nt-wallpaper-blur-val">0px</strong></span>
+                  <input id="nt-wallpaper-blur" type="range" min="0" max="24" step="2">
+                </label>
+              </div>
+            </div>
+            <div class="nt-seg-stack" id="nt-wallpaper-auto-row" hidden>
+              <label class="nt-seg-item"><span>Match wallpaper colours<small>Auto-extract M3E seed palette</small></span><m3e-switch data-key="autoWallpaperColor" icons="selected"></m3e-switch></label>
             </div>
           </section>
 
           <section>
-            <h3>Search</h3>
-            <m3e-segmented-button data-key="engine" aria-label="Search engine" class="nt-engines">
-              <m3e-button-segment value="google">Google</m3e-button-segment>
-              <m3e-button-segment value="duckduckgo">DuckDuckGo</m3e-button-segment>
-              <m3e-button-segment value="bing">Bing</m3e-button-segment>
-              <m3e-button-segment value="brave">Brave</m3e-button-segment>
-            </m3e-segmented-button>
-            <div class="nt-group nt-toggles">
-              <label><span>Suggestions<small>Sends what you type to Google</small></span><m3e-switch data-key="suggestions" icons="selected"></m3e-switch></label>
-              <label id="nt-voice-row"><span>Voice search</span><m3e-switch data-key="voice" icons="selected"></m3e-switch></label>
+            <h3>Typography</h3>
+            <div class="nt-fonts" id="nt-fonts" role="radiogroup" aria-label="Font family"></div>
+          </section>
+
+          <section>
+            <h3>Search &amp; palette</h3>
+            <div class="nt-connected-group" data-connected-key="engine" role="radiogroup" aria-label="Search engine">
+              <button type="button" role="radio" data-value="google">Google</button>
+              <button type="button" role="radio" data-value="duckduckgo">DDG</button>
+              <button type="button" role="radio" data-value="bing">Bing</button>
+              <button type="button" role="radio" data-value="brave">Brave</button>
+            </div>
+            <div class="nt-seg-stack">
+              <label class="nt-seg-item"><span>Web suggestions<small>Sends query to Google</small></span><m3e-switch data-key="suggestions" icons="selected"></m3e-switch></label>
+              <label class="nt-seg-item" id="nt-voice-row"><span>Voice search</span><m3e-switch data-key="voice" icons="selected"></m3e-switch></label>
             </div>
           </section>
 
           <section>
-            <h3>Motion</h3>
-            <div class="nt-group nt-toggles">
-              <label><span>Playful motion<small>Let the shapes breathe</small></span><m3e-switch data-key="motion" icons="selected"></m3e-switch></label>
-            </div>
-          </section>
-
-          <section>
-            <h3>Your settings</h3>
+            <h3>Backup &amp; reset</h3>
             <div class="nt-row">
-              <m3e-button id="nt-export" variant="tonal">Export</m3e-button>
-              <m3e-button id="nt-import" variant="tonal">Import</m3e-button>
+              <m3e-button id="nt-export" variant="tonal">Export JSON</m3e-button>
+              <m3e-button id="nt-import" variant="tonal">Import JSON</m3e-button>
               <input id="nt-import-file" type="file" accept="application/json,.json" hidden>
-              <m3e-button id="nt-reset" variant="text">Reset to defaults</m3e-button>
+              <m3e-button id="nt-reset" variant="text">Reset</m3e-button>
             </div>
           </section>
 
@@ -199,11 +356,31 @@
         <form class="nt-dialog-form" id="nt-shortcut-form">
           <section class="nt-field">
             <label for="nt-shortcut-name"><h3>Name</h3></label>
-            <input id="nt-shortcut-name" type="text" maxlength="24">
+            <input id="nt-shortcut-name" type="text" maxlength="24" placeholder="e.g. GitHub">
           </section>
           <section class="nt-field">
             <label for="nt-shortcut-url"><h3>URL</h3></label>
             <input id="nt-shortcut-url" type="text" inputmode="url" placeholder="example.com" required>
+          </section>
+          <div class="nt-dialog-two-col">
+            <section class="nt-field">
+              <label for="nt-shortcut-group"><h3>Group (optional)</h3></label>
+              <input id="nt-shortcut-group" type="text" maxlength="18" placeholder="Work, Dev, Media">
+            </section>
+            <section class="nt-field">
+              <label for="nt-shortcut-icon"><h3>Emoji / Icon</h3></label>
+              <input id="nt-shortcut-icon" type="text" maxlength="4" placeholder="Auto favicon">
+            </section>
+          </div>
+          <section>
+            <h3>Badge colour role</h3>
+            <div class="nt-connected-group nt-connected-5" id="nt-shortcut-tone" role="radiogroup" aria-label="Badge colour">
+              <button type="button" role="radio" data-value="auto" aria-checked="true" class="nt-seg-active">Auto</button>
+              <button type="button" role="radio" data-value="primary" aria-checked="false">Primary</button>
+              <button type="button" role="radio" data-value="secondary" aria-checked="false">Second</button>
+              <button type="button" role="radio" data-value="tertiary" aria-checked="false">Tertiary</button>
+              <button type="button" role="radio" data-value="surface" aria-checked="false">Neutral</button>
+            </div>
           </section>
         </form>
         <m3e-button slot="actions" id="nt-shortcut-cancel" variant="text">Cancel</m3e-button>

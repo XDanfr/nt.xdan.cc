@@ -1,0 +1,226 @@
+/* Hero Clock, Morphing M3E Shape, Tabular Numerals & Optional Weather Pill */
+
+.nt-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nt-clock-shape {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--nt-clock-size);
+  height: var(--nt-clock-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: none;
+  color: var(--md-sys-color-on-primary-container);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nt-clock-shape > * {
+  grid-area: 1 / 1;
+}
+
+.nt-clock-shape m3e-shape {
+  position: absolute;
+  inset: 0;
+  --m3e-shape-size: var(--nt-clock-size);
+  --m3e-shape-container-color: var(--md-sys-color-primary-container);
+  --m3e-shape-transition: clip-path var(--nt-dur-spatial-slow) var(--nt-spring-slow);
+  transition:
+    rotate var(--nt-dur-spatial-slow) var(--nt-spring-default),
+    scale var(--nt-dur-spatial-fast) var(--nt-spring-fast),
+    background-color var(--nt-dur-effects-default) var(--nt-effects-default);
+}
+
+.nt-clock-shape:hover m3e-shape {
+  rotate: 26deg;
+  scale: 1.04;
+}
+
+.nt-clock-shape:active m3e-shape {
+  scale: 0.91;
+}
+
+.nt-date {
+  position: relative;
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-analogue {
+  position: relative;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.nt-analogue line {
+  stroke: currentColor;
+  stroke-linecap: round;
+  transform-origin: 50px 50px;
+}
+
+#nt-hand-h {
+  stroke-width: 7;
+}
+
+#nt-hand-m {
+  stroke-width: 5;
+}
+
+#nt-hand-s {
+  stroke-width: 2.2;
+  stroke: var(--md-sys-color-tertiary);
+}
+
+.nt-analogue circle {
+  fill: var(--md-sys-color-tertiary);
+}
+
+.nt-analogue-mode .nt-analogue {
+  display: block;
+}
+
+.nt-analogue-mode .nt-date,
+.nt-analogue-mode .nt-time {
+  display: none;
+}
+
+.nt-analogue-mode .nt-clock-shape {
+  --nt-clock-size: 168px;
+}
+
+.nt-clock-text {
+  display: grid;
+  gap: 4px;
+}
+
+.nt-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nt-greeting,
+.nt-date-long {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.nt-greeting {
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+}
+
+.nt-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nt-weather-meta {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* World Clocks Pill Strip */
+.nt-world-clocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.nt-world-clock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 5px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  font-size: 12px;
+  line-height: 16px;
+  transition: background-color var(--nt-dur-effects-fast) var(--nt-effects-fast);
+}
+
+.nt-wc-badge {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.nt-world-clock-pill[data-day="true"] .nt-wc-badge {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.nt-wc-badge svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.nt-wc-city {
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.nt-wc-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-sys-color-on-surface);
+}
+
+.nt-time {
+  font-size: clamp(54px, 11vw, 108px);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#nt-theme[data-density="compact"] .nt-time {
+  font-size: clamp(44px, 9vw, 84px);
+}
+
+@media (max-width: 600px) {
+  .nt-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .nt-hero-meta {
+    justify-content: center;
+  }
+  .nt-world-clocks {
+    justify-content: center;
+  }
+  #nt-theme {
+    --nt-clock-size: 104px;
+  }
+}
